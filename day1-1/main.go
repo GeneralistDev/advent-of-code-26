@@ -69,6 +69,14 @@ func findTopOccurances(occurances []Occurances, topN int) []Occurances {
 	return occurances[:topN]
 }
 
+func findBottomOccurances(occurances []Occurances, bottomN int) []Occurances {
+	sort.Slice(occurances, func(i, j int) bool { return occurances[i].Count > occurances[j].Count })
+
+	startFrom := len(occurances) - bottomN
+
+	return occurances[startFrom:]
+}
+
 func main() {
 	lines := readInput()
 
@@ -76,11 +84,21 @@ func main() {
 
 	topOccurances := findTopOccurances(occurances, 3)
 
-	result := 1
+	bottomOccurances := findBottomOccurances(occurances, 3)
+
+	resultTop := 1
 
 	for i := range topOccurances {
-		result = result * topOccurances[i].Id
+		resultTop = resultTop * topOccurances[i].Id
 	}
 
-	fmt.Println(result)
+	fmt.Println("Top: ", resultTop)
+
+	resultBottom := 1
+
+	for i := range bottomOccurances {
+		resultBottom = resultBottom * bottomOccurances[i].Id
+	}
+
+	fmt.Println("Bottom: ", resultBottom)
 }
